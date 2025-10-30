@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <h1><%= titulo %></h1>
+    <p>Servidor Express completo com MVC, EJS e API interna.</p>
+
+    <button id="fetchApi">Clique para carregar API</button>
+
+    <div class="api-box" id="apiBox">
+      <span class="placeholder">Aguardando dados da API...</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("fetchApi").addEventListener("click", async () => {
+      const box = document.getElementById("apiBox");
+      box.innerHTML = "Carregando...";
+
+      try {
+        const res = await fetch("/api/message");
+        const data = await res.json();
+        box.innerHTML = `
+          <strong>Status:</strong> ${data.status}<br>
+          <strong>Mensagem:</strong> ${data.message}
+        `;
+      } catch (e) {
+        box.innerHTML = "Erro ao carregar API";
+      }
+    });
+  </script>
+
+</body>
+</html>
